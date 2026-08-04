@@ -50,3 +50,12 @@ def palin(n:str, l:int, r:int)->bool:
         return palin(n,l+1,r-1)
     else:
         return False
+
+#Palindrome Check string Version recursively
+
+def is_palindrome(s: str) -> bool:
+    if len(s) <= 1:   # base case: empty or single char
+        return True
+    if s[0] != s[-1]: # mismatch at ends
+        return False
+    return is_palindrome(s[1:-1])  # peel ends, recurse on middle
