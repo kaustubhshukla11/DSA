@@ -204,3 +204,22 @@ def first(arr,target):
             h = n_mid-1
     return ans
 print(first([2,4,4,4,6],4))
+
+
+# Last Occurence of a number using Recursive Binary Search
+
+def last(arr,target):
+    return helper_last(arr,target,0,len(arr)-1,-1)
+
+def helper_last(arr,target,l,h,ans):
+    mid = l+(h-l)//2
+    if l>h:
+        return ans
+    if arr[mid]==target:
+        return helper_last(arr,target,mid+1,len(arr)-1,mid)
+    if arr[mid]>target:
+        return helper_last(arr,target,l,mid-1,ans)
+    else:
+        return helper_last(arr,target,mid+1,len(arr)-1,ans)
+
+print(last([2,4,4,4,6],4))
