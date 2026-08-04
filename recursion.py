@@ -59,3 +59,11 @@ def is_palindrome(s: str) -> bool:
     if s[0] != s[-1]: # mismatch at ends
         return False
     return is_palindrome(s[1:-1])  # peel ends, recurse on middle
+
+
+#Reverse String Recusrively
+
+def reverse(s):
+    if len(s) == 0:   # base case: empty string
+        return ""
+    return reverse(s[1:]) + s[0]   # peel off first char, recurse on rest
