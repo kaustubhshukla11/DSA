@@ -112,3 +112,18 @@ def rev_recursive(seq, l=0, r=None):
 # Examples
 print(rev_recursive([1, 2, 3, 4]))   # [4, 3, 2, 1]
 print(rev_recursive("hello"))        # "olleh"
+
+#Sort Recursively
+
+def sort(n:list,i=0):
+    r = i+1
+    if r==len(n)-1:
+        return True
+
+    if n[i]>n[r]:
+        return False
+
+    return sort(n,i+1)
+
+print(sort([1,2,4,3,5]))
+
