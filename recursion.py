@@ -26,12 +26,10 @@ x = fact(5)
 print(x)
 
 
-
-
-
-
-
-
-
-
+# Product of n recursively
+def exp(x:int,pow:int)->int:
+    if pow == 0:
+        return 1
+    return x * exp(x,pow-1)
+print(exp(2,3))
 
