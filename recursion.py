@@ -187,3 +187,20 @@ def helper(arr,target,l,h,ans):
         return helper(arr,target,l,mid-1,ans)
 
 print(first_occ([2,4,4,4,6],4))
+
+# First Occurence iterative approach
+def first(arr,target):
+    l = 0
+    h = len(arr)-1
+    ans = -1
+    while l<=h:
+        n_mid = l+(h-l)//2
+        if arr[n_mid] == target:
+            ans = n_mid
+            h = n_mid-1
+        elif arr[n_mid]<target:
+            l = n_mid+1
+        else: 
+            h = n_mid-1
+    return ans
+print(first([2,4,4,4,6],4))
