@@ -41,3 +41,12 @@ def sumofDigits(n:int)->int:
         return n 
     return n%10 + sumofDigits(n//10)
 print(sumofDigits(132))
+
+# Check Palindrome recursively
+def palin(n:str, l:int, r:int)->bool:
+    if l>=r:
+        return True  
+    if n[l]==n[r]:
+        return palin(n,l+1,r-1)
+    else:
+        return False
