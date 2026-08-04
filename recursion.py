@@ -223,3 +223,54 @@ def helper_last(arr,target,l,h,ans):
         return helper_last(arr,target,mid+1,len(arr)-1,ans)
 
 print(last([2,4,4,4,6],4))
+
+
+#------------------------String Recursion-----------------------------#
+
+#remove duplicates from string recursively
+
+#  "abbba"
+
+def remove_duplicates(s: str, i: int = 0, seen=None) -> str:
+    if seen is None:
+        seen = set()
+    
+    if i == len(s):
+        return ''.join(seen)
+    
+    seen.add(s[i])
+    return remove_duplicates(s, i + 1, seen)
+
+
+# above string not keeps the order of the string intact, for that let's use a result string which keeps track of string at every call
+
+def rem_dup(s:str, i:int = 0,seen =None,result="")->str:
+    if seen is None:
+        seen = set()
+
+    if i == len(seen):
+        return result
+
+    if s[i] not in seen:
+        seen.add(s[i])
+        result +=s[i]
+
+    return rem_dup(s,i+1,seen,result)
+
+
+# without extra space, recursive keeping order intact
+def remove_duplicates_recursive(s: str, i: int = 0) -> str:
+    if i == len(s):
+        return ""
+    
+    # check if s[i] appeared before in prefix
+    for j in range(i):
+        if s[i] == s[j]:
+            return remove_duplicates_recursive(s, i + 1)
+    
+    return s[i] + remove_duplicates_recursive(s, i + 1)
+
+print(remove_duplicates_recursive("banana"))  # Output: "ban"
+
+
+
