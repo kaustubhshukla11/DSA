@@ -169,3 +169,21 @@ def binarySearch(n:list,target,l=0,r=None, original=None):
         return binarySearch(n,target,mid+1,r,original)
 
 print(binarySearch([3,4,1,2,1],4))
+
+
+# First Occurence using Recursive Binary Search
+def first_occ(arr,target):
+    return helper(arr,target,0,len(arr)-1,-1)
+def helper(arr,target,l,h,ans):
+
+    if l>h:
+        return ans
+    mid = l+(h-l)//2
+    if arr[mid]==target:
+        return helper(arr,target,l,mid-1,mid)
+    if arr[mid]<target:
+        return helper(arr,target,mid+1,h,ans)
+    else:
+        return helper(arr,target,l,mid-1,ans)
+
+print(first_occ([2,4,4,4,6],4))
