@@ -80,3 +80,35 @@ def rev(n: list) -> list:
     return n
 
 print(rev([1,2,3,4]))
+
+
+# One single function for reversing string/array recursively
+
+def rev_recursive(seq, l=0, r=None):
+    # Convert string to list for mutability
+    is_string = isinstance(seq, str)    #isinstance is a built‑in Python function used to check whether an object belongs to a particular type (class).
+    if is_string:
+        seq = list(seq)
+    
+    if r is None:
+        r = len(seq) - 1
+    
+    # Base case
+    if l >= r:
+        return ''.join(seq) if is_string else seq
+    
+    # Swap using arithmetic if numeric, else normal swap
+    if isinstance(seq[l], int) and isinstance(seq[r], int):
+        seq[l] = seq[l] + seq[r]
+        seq[r] = seq[l] - seq[r]
+        seq[l] = seq[l] - seq[r]
+    else:
+        seq[l], seq[r] = seq[r], seq[l]
+    
+    # Recurse inward
+    res = rev_recursive(seq, l + 1, r - 1)
+    return ''.join(res) if is_string else seq
+
+# Examples
+print(rev_recursive([1, 2, 3, 4]))   # [4, 3, 2, 1]
+print(rev_recursive("hello"))        # "olleh"
