@@ -33,3 +33,11 @@ def exp(x:int,pow:int)->int:
     return x * exp(x,pow-1)
 print(exp(2,3))
 
+
+# Sum of Digits resursively
+
+def sumofDigits(n:int)->int:
+    if n%10 == n:
+        return n 
+    return n%10 + sumofDigits(n//10)
+print(sumofDigits(132))
