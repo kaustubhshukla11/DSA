@@ -127,3 +127,45 @@ def sort(n:list,i=0):
 
 print(sort([1,2,4,3,5]))
 
+#Recursive Linear Search
+def linearSearch(n:list,target,l=0):
+    if len(n) == 0:
+        return "Empty Search Space"
+    
+    if l>len(n)-1:
+        return "Not Found"
+
+    if n[l]==target:
+        return f"Element Found at {l}"
+
+    return linearSearch(n,target,l+1)
+
+print(linearSearch([1,2,3,4,5],4))
+print(linearSearch([1,2,3,4,5],8))
+print(linearSearch([1],1))
+
+
+#Recursive Binary Search
+def binarySearch(n:list,target,l=0,r=None, original=None):
+    # Keep a copy of the original list for index lookup
+    if original is None:
+        original = n[:]
+        n = sorted(n)
+
+    if r == None:
+        r = len(n)-1
+    mid = l+(r-l)//2
+
+    if n[mid] == target:
+        idx = original.index(target)
+        return f"Element Found at {idx}"
+
+    if l>=r:
+        return "Element not Found"
+
+    if n[mid]>target:
+        return binarySearch(n,target,l,mid-1,original) 
+    else:
+        return binarySearch(n,target,mid+1,r,original)
+
+print(binarySearch([3,4,1,2,1],4))
