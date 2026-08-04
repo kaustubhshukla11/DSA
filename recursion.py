@@ -67,3 +67,16 @@ def reverse(s):
     if len(s) == 0:   # base case: empty string
         return ""
     return reverse(s[1:]) + s[0]   # peel off first char, recurse on rest
+
+#Reverse an array recursively
+def rev(n: list) -> list:
+    l, r = 0, len(n) - 1
+    while l < r:
+        n[l] = n[l] + n[r]
+        n[r] = n[l] - n[r]
+        n[l] = n[l] - n[r]
+        l += 1
+        r -= 1
+    return n
+
+print(rev([1,2,3,4]))
