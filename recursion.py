@@ -274,3 +274,27 @@ print(remove_duplicates_recursive("banana"))  # Output: "ban"
 
 
 
+#SKip Characters  
+
+skip = set("al") #set only takes one iterable arg here "al" will convert to -> {"a", "l"}
+
+def sch(s:str,res=""):
+    for char in s:
+        if char not in skip:
+            res+=char
+        else:
+            continue
+    return res
+
+def schr(s:str,i = 0):
+    if i == len(s):
+        return ""
+
+    if s[i] in skip:
+        return schr(s,i+1)
+
+    else:
+        return s[i] + schr(s,i+1)    # curr + recursive func  
+
+print(sch("apple"))
+print(schr("apple"))
