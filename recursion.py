@@ -298,3 +298,21 @@ def schr(s:str,i = 0):
 
 print(sch("apple"))
 print(schr("apple"))
+
+
+# reverse a string recursively
+
+def strrev(s:str,i=0)->str:
+    if i == len(s):
+        return ""
+    strrev(s,i+1)
+    print(s[i])
+
+strrev("abcde")
+    
+
+
+
+
+        
+
